@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MineralLab AI — Universidad Cooperativa de Colombia</title>
+
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+        /* === TABLA TIPO SQL === */
+    .tabla-sql {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .tabla-sql th,
+    .tabla-sql td {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 6px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .tabla-sql th {
+      background: rgba(0, 0, 0, 0.5);
+      font-weight: 600;
+    }
+
+    .tabla-sql tr:nth-child(even) {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .tabla-sql tr:nth-child(odd) {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+
+
+
+
+    /* === RESET === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* === FONDO ANIMADO === */
+    body {
+      background: radial-gradient(circle at top left, #001d3d, #000814 70%);
+      overflow: hidden;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #003566, #001d3d, #000814, #002855);
+      background-size: 300% 300%;
+      animation: moveGradient 20s ease infinite;
+      z-index: -3;
+    }
+
+    @keyframes moveGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* === PARTÍCULAS === */
+    .particle {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: #00eaff;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: float 6s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* === ENCABEZADO UCC === */
+    .header {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 14px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      animation: fadeInDown 1s ease;
+    }
+
+    .header img {
+      height: 45px;
+    }
+
+    .header strong {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === TARJETA PRINCIPAL === */
+    .chat-container {
+      width: 440px;
+      padding: 45px 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      animation: fadeInUp 1s ease;
+      transition: transform 0.4s ease;
+    }
+
+    .chat-container:hover {
+      transform: scale(1.02);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === TÍTULO CON EFECTO BRILLANTE (CORREGIDO) === */
+    .chat-container h2 {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: transparent;
+      background-image: linear-gradient(90deg, #00eaff, #48cae4, #90e0ef);
+      background-size: 200%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      /* text-fill-color: transparent;  <-- QUITADA POR NO ESTÁNDAR */
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(0, 234, 255, 0.4);
+      animation: shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .chat-container p {
+      color: #ccc;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    /* === TEXTAREA === */
+    textarea {
+      width: 100%;
+      height: 110px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 12px;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    textarea:focus {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
+    }
+
+    /* === BOTONES === */
+    .btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      box-shadow: 0 0 12px rgba(0, 234, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 18px rgba(0, 234, 255, 0.6);
+      background: linear-gradient(135deg, #48cae4, #0096c7);
+    }
+
+    /* === SELECT === */
+    select {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    select:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    select option {
+      background: #001d3d;
+      color: #fff;
+    }
+
+    /* === RESPUESTA === */
+    .respuesta {
+      margin-top: 15px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      animation: fadeIn 0.6s ease;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .respuesta strong {
+      color: #00eaff;
+    }
+
+    .respuesta::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .respuesta::-webkit-scrollbar-thumb {
+      background: #00eaff;
+      border-radius: 4px;
+    }
+
+    /* === PANTALLA DE CARGA === */
+    .loading {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 99;
+      animation: fadeOut 1s ease 2.5s forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    .loading h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #00eaff;
+      text-shadow: 0 0 15px #00eaff;
+      animation: pulseText 1.5s infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* === CRÉDITO === */
+    .badge {
+      position: fixed;
+      bottom: 10px;
+      right: 20px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .badge span {
+      color: #00eaff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-gradient"></div>
+  <div class="particle" style="top:20%;left:15%;animation-delay:1s;"></div>
+  <div class="particle" style="top:60%;left:70%;animation-delay:2s;"></div>
+  <div class="particle" style="top:80%;left:40%;animation-delay:3s;"></div>
+
+  <!-- Pantalla de carga -->
+  <div class="loading" id="loading">
+    <h1>Inicializando modelo de IA<span class="dots">...</span></h1>
+  </div>
+
+  <!-- Encabezado -->
+  <div class="header">
+    <img src="http://imgfz.com/i/M6HaGt3.png" alt="Logo ">
+    <strong>RS</strong>
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="chat-container">
+    <h2>MineralLab AI</h2>
+    <p>Asistente académico impulsado por Inteligencia Artificial y Bases de Datos</p>
+
+    <textarea id="mensaje" placeholder="Escribe tu pregunta..."></textarea>
+
+    <div class="btns">
+      <button id="enviarBtn">🚀 Enviar</button>
+      <button id="vozBtn">🎤 Voz</button>
+    </div>
+
+    <select id="modo">
+      <option value="bd">📚 Base de Datos</option>
+      <option value="ia">🤖 Inteligencia Artificial</option>
+    </select>
+
+    <div id="results" class="respuesta"></div>
+  </div>
+
+  <div class="badge">Proyecto de <span>RS —  Bogotá</span></div>
+
+  <script src="app.js"></script>
+  <script>
+    // Ocultar pantalla de carga
+    window.addEventListener("load", () => {
+      document.getElementById("loading").style.animationPlayState = "running";
+    });
+  </script>
+</body>
+</html>
