@@ -1,1 +1,18 @@
-node_modules
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variables de entorno
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Logs
+logs/
+*.log
